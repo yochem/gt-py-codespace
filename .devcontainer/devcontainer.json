@@ -1,0 +1,37 @@
+{
+	"name": "Python Course Environment",
+	"image": "mcr.microsoft.com/devcontainers/python:3.13",
+	"features": {
+		"ghcr.io/jsburckhardt/devcontainer-features/uv:1": {},
+	},
+	"postCreateCommand": "uv sync --group dev",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-toolsai.jupyter",
+				"ms-python.black-formatter",
+				"mechatroner.rainbow-csv"
+			],
+			"settings": {
+				"python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python3",
+				"python.terminal.activateEnvironment": true,
+				"editor.formatOnSave": true,
+				"editor.defaultFormatter": "ms-python.black-formatter",
+				"[python]": {
+					"editor.defaultFormatter": "ms-python.black-formatter"
+				},
+				"github.copilot.enable": {
+					"*": false
+				},
+				"workbench.colorTheme": "GitHub Dark",
+				"files.exclude": {
+					"**/.venv": true,
+					"**/.github": true,
+					"**/.git": true,
+					"**/.devcontainer": true
+				}
+			}
+		}
+	}
+}
